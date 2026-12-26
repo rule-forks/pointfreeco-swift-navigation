@@ -52,12 +52,26 @@ Name the branch `main`: there are no version tags until rule.codes' packages hav
 
 Point-Free's package does not compile on Linux with Swift 6.4.4: `TextState.swift` and `Traits/CustomDump.swift` name `LocalizedStringResource`, and `Internal/Deprecations.swift` of `SwiftUINavigation` imports SwiftUI, which exist on Apple's platforms only. Here those parts stand behind `#if canImport(SwiftUI)`, and the linker option for Objective-C is given on Apple's platforms only. The trait `Sharing` uses a helper of swift-sharing that exists with SwiftUI only; `Traits/MutableReference.swift` gives it elsewhere, so a `UIBinding` of a `Shared` works on Linux too. On Linux `SwiftNavigation` gives what does not need SwiftUI, and the other three modules are empty. Two of Point-Free's test files, `ButtonStateTests.swift` and `TextStateTests.swift`, import SwiftUI without a condition; here they stand behind the same one. No expectation is changed.
 
+The modules export swift-case-paths again. Its fork gives version 1.11.1, while Point-Free's `Package.resolved` names 1.10.0, and Point-Free changed some declarations between the two. The list below names each of them, because the comparison builds Point-Free's package with the versions that file names. Point-Free's package with swift-case-paths 1.11.1, which its manifest admits, has them as this fork has them.
+
 No rule.codes package depends on this one.
 
 ## What differs from Point-Free's package
 
 - test `SwiftNavigationMacrosTests.CaseBindableMacroTests.basics()`: the test holds the text of a macro that swift-case-paths writes, as version 1.10.0 wrote it. The fork [pointfreeco-swift-case-paths](https://github.com/rule-forks/pointfreeco-swift-case-paths) gives version 1.11.1, whose text differs. Point-Free's own package fails this test in the same way with its own swift-case-paths 1.11.1, which its manifest admits. It passes with 1.10.0, which its `Package.resolved` names.
 - test `SwiftNavigationMacrosTests.CaseBindableMacroTests.casePathableOverlap()`: the same cause, and the same failure in Point-Free's own package.
+- different `CasePathReflectable.subscript(_:)`: 1.11.1 deprecates it, in favour of `case`.
+- different `CasePathable.modify(_:yield:fileID:filePath:line:column:)`: 1.11.1 marks it as deprecated in a later version, because it will throw in 2.0.
+- different `Never.AllCasePaths.makeIterator()`: 1.11.1 deprecates it and names its result type.
+- different `Optional.AllCasePaths.makeIterator()`: the same.
+- different `Result.AllCasePaths.makeIterator()`: the same.
+- missing `Never.AllCasePaths.subscript(_:)`: 1.11.1 gives it once, in an extension of `CasePathReflectable`.
+- missing `Optional.AllCasePaths.subscript(_:)`: the same.
+- missing `Result.AllCasePaths.subscript(_:)`: the same.
+- relationship `CasePathable.case`: 1.11.1 makes it a requirement of the protocol, with a default.
+- added `CasePathReflectable.makeIterator()`: new in 1.11.1.
+- added `CasePathReflectable.subscript(_:)`: the default that 1.11.1 gives.
+- added `CasePathable.case`: the requirement and the defaults that 1.11.1 gives.
 
 ## What is kept from pointfreeco/swift-navigation
 
