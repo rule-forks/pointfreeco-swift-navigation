@@ -1,16 +1,19 @@
-import class Foundation.NSLock
+internal import Lock
 
-package final class LockIsolated<Value>: @unchecked Sendable {
-  private var value: Value
-  private let lock = NSLock()
-  package init(_ value: sending Value) {
-    self.value = value
-  }
-  package func withLock<R, F: Error>(
-    _ operation: (inout sending Value) throws(F) -> sending R
-  ) throws(F) -> sending R {
-    lock.lock()
-    defer { lock.unlock() }
-    return try operation(&value)
-  }
+package final class LockIsolated<Value>: Sendable {
+    // SAFETY: Point-Free's synchronous API reads and cancels a token from any thread, where an actor would make it async.
+    private let lock: Lock<Value>
+
+    package init(_ value: consuming sending Value) {
+        lock = Lock(value)
+    }
+}
+
+extension LockIsolated {
+
+    package func withLock<Result, Failure: Swift.Error>(
+        _ operation: (inout sending Value) throws(Failure) -> sending Result
+    ) throws(Failure) -> sending Result {
+        try lock.withLock(operation)
+    }
 }
