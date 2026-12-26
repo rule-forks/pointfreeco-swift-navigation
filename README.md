@@ -46,6 +46,8 @@ On Apple platforms a mirror helps only where the package that takes the original
 
 The same holds for each other package of Point-Free that a dependency still takes from its own address, such as `https://github.com/pointfreeco/swift-case-paths`: it needs the mirror to its fork too.
 
+Three scratch packages on Linux with Swift 6.4.4 proved the dependency, product and mirror lines on 26 December 2026: one with Point-Free's package, changed only so that it compiles on Linux, one with this fork in its place, and one with this fork beside another package that still takes the original's address. The first two print the same, and the third adds only what the other package gives.
+
 Name the branch `main`: there are no version tags until rule.codes' packages have theirs. It needs Swift 6.4, and Linux or macOS, iOS, tvOS, watchOS or visionOS 27. The traits are Point-Free's: `CasePaths`, `CustomDump`, `IssueReporting` and `Perception`, on by default, and `Sharing`, off by default. Point-Free's manifest also reads the environment variable `ENABLE_ALL_TRAITS`; this one does not, so name the traits instead. Keep `Perception` on: without it, Point-Free's `UIBinding.swift` does not compile with Swift 6.4.4, in Point-Free's package either.
 
 Point-Free's package does not compile on Linux with Swift 6.4.4: `TextState.swift` and `Traits/CustomDump.swift` name `LocalizedStringResource`, and `Internal/Deprecations.swift` of `SwiftUINavigation` imports SwiftUI, which exist on Apple's platforms only. Here those parts stand behind `#if canImport(SwiftUI)`, and the linker option for Objective-C is given on Apple's platforms only. The trait `Sharing` uses a helper of swift-sharing that exists with SwiftUI only; `Traits/MutableReference.swift` gives it elsewhere, so a `UIBinding` of a `Shared` works on Linux too. On Linux `SwiftNavigation` gives what does not need SwiftUI, and the other three modules are empty. Two of Point-Free's test files, `ButtonStateTests.swift` and `TextStateTests.swift`, import SwiftUI without a condition; here they stand behind the same one. No expectation is changed.
@@ -54,8 +56,8 @@ No rule.codes package depends on this one.
 
 ## What differs from Point-Free's package
 
-- test `SwiftNavigationMacrosTests.CaseBindableMacroTests/basics()`: the test holds the text of a macro that swift-case-paths writes, as version 1.10.0 wrote it. The fork [pointfreeco-swift-case-paths](https://github.com/rule-forks/pointfreeco-swift-case-paths) gives version 1.11.1, whose text differs. Point-Free's own package fails this test in the same way with its own swift-case-paths 1.11.1, which its manifest admits.
-- test `SwiftNavigationMacrosTests.CaseBindableMacroTests/casePathableOverlap()`: the same cause, and the same failure in Point-Free's own package.
+- test `SwiftNavigationMacrosTests.CaseBindableMacroTests.basics()`: the test holds the text of a macro that swift-case-paths writes, as version 1.10.0 wrote it. The fork [pointfreeco-swift-case-paths](https://github.com/rule-forks/pointfreeco-swift-case-paths) gives version 1.11.1, whose text differs. Point-Free's own package fails this test in the same way with its own swift-case-paths 1.11.1, which its manifest admits. It passes with 1.10.0, which its `Package.resolved` names.
+- test `SwiftNavigationMacrosTests.CaseBindableMacroTests.casePathableOverlap()`: the same cause, and the same failure in Point-Free's own package.
 
 ## What is kept from pointfreeco/swift-navigation
 
