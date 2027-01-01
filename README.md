@@ -60,7 +60,7 @@ No rule.codes package depends on this one.
 
 - test `SwiftNavigationMacrosTests.CaseBindableMacroTests.basics()`: the test holds the text of a macro that swift-case-paths writes, as version 1.10.0 wrote it. The fork [pointfreeco-swift-case-paths](https://github.com/rule-forks/pointfreeco-swift-case-paths) gives version 1.11.1, whose text differs. Point-Free's own package fails this test in the same way with its own swift-case-paths 1.11.1, which its manifest admits. It passes with 1.10.0, which its `Package.resolved` names.
 - test `SwiftNavigationMacrosTests.CaseBindableMacroTests.casePathableOverlap()`: the same cause, and the same failure in Point-Free's own package.
-- different `CasePathReflectable.subscript(_:)`: 1.11.1 deprecates it, in favour of `case`.
+- different `CasePathReflectable.subscript(_:)`: 1.11.1 deprecates the requirement, in favour of `case`, and adds a default for it.
 - different `CasePathable.modify(_:yield:fileID:filePath:line:column:)`: 1.11.1 marks it as deprecated in a later version, because it will throw in 2.0.
 - different `Never.AllCasePaths.makeIterator()`: 1.11.1 deprecates it and names its result type.
 - different `Optional.AllCasePaths.makeIterator()`: the same.
@@ -68,10 +68,8 @@ No rule.codes package depends on this one.
 - missing `Never.AllCasePaths.subscript(_:)`: 1.11.1 gives it once, in an extension of `CasePathReflectable`.
 - missing `Optional.AllCasePaths.subscript(_:)`: the same.
 - missing `Result.AllCasePaths.subscript(_:)`: the same.
-- relationship `CasePathable.case`: 1.11.1 makes it a requirement of the protocol, with a default.
+- relationship `CasePathable.case`: 1.11.1 makes it a requirement of the protocol, and the requirement and its defaults are new in it.
 - added `CasePathReflectable.makeIterator()`: new in 1.11.1.
-- added `CasePathReflectable.subscript(_:)`: the default that 1.11.1 gives.
-- added `CasePathable.case`: the requirement and the defaults that 1.11.1 gives.
 
 ## What is kept from pointfreeco/swift-navigation
 
